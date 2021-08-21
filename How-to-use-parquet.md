@@ -14,3 +14,10 @@ book_train = pd.read_parquet('../input/optiver-realized-volatility-prediction/bo
 ```
 
 この場合、全ての情報をメモリに展開するので（〜GB）動作はかなり重くなる（手元のmacbookでは重すぎた）。しかし、このparquetファイルは`stock_id`でパーティション分けされており、上記のように全てを読み込む必要はない。
+
+
+```python
+book_train = pd.read_parquet('../input/optiver-realized-volatility-prediction/book_train.parquet/stock_id=0')
+```
+
+と読むことで、`stock_id=0`のデータが読み込まれる
